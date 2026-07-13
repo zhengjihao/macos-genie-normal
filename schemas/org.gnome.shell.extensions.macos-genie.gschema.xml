@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.macos-genie" path="/org/gnome/shell/extensions/macos-genie/">
+    <key name="minimize-duration" type="i">
+      <range min="100" max="3000"/>
+      <default>560</default>
+      <summary>Minimize animation duration (ms)</summary>
+    </key>
+    <key name="restore-duration" type="i">
+      <range min="100" max="3000"/>
+      <default>480</default>
+      <summary>Restore animation duration (ms)</summary>
+    </key>
+    <key name="curvature" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.85</default>
+      <summary>Funnel profile: 0 = gentle S with a late pinch (macOS genie), 1 = quadratic inward sweep that gathers to a point at the icon (KDE magic lamp)</summary>
+    </key>
+    <key name="lead-fraction" type="d">
+      <range min="0.2" max="1.0"/>
+      <default>0.58</default>
+      <summary>Fraction of the animation after which the leading edge has reached the icon</summary>
+    </key>
+    <key name="trail-fraction" type="d">
+      <range min="0.0" max="0.8"/>
+      <default>0.38</default>
+      <summary>Fraction of the animation at which the trailing edge starts to move</summary>
+    </key>
+    <key name="absorb-depth" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.6</default>
+      <summary>How deep into the icon the window sinks at the end (fraction of icon depth)</summary>
+    </key>
+    <key name="tail-fade" type="d">
+      <range min="0.0" max="0.3"/>
+      <default>0.08</default>
+      <summary>Final fraction of the animation over which the last sliver fades out</summary>
+    </key>
+    <key name="mesh-resolution" type="i">
+      <range min="16" max="192"/>
+      <default>128</default>
+      <summary>Strips along the funnel (higher = smoother curves)</summary>
+    </key>
+    <key name="demo-trigger" type="s">
+      <default>''</default>
+      <summary>Set to 'run' to minimize + restore the focused window once (testing hook)</summary>
+    </key>
+    <key name="capture-path" type="s">
+      <default>''</default>
+      <summary>If non-empty, capture animation frames to this path prefix during the next minimize (testing hook)</summary>
+    </key>
+    <key name="debug-mode" type="i">
+      <range min="0" max="2"/>
+      <default>0</default>
+      <summary>0 = normal, 1 = raw clone without deform, 2 = deform with source actor left visible (testing hook)</summary>
+    </key>
+  </schema>
+</schemalist>

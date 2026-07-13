@@ -1,0 +1,9 @@
+{
+  "uuid": "macos-genie@thuongvo.dev",
+  "name": "macOS Genie",
+  "description": "The macOS genie minimize/restore animation, built from scratch: windows pour into their dock icon through a curved funnel and stream back out on restore.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.macos-genie",
+  "url": "",
+  "version-name": "1.1"
+}
