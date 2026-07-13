@@ -19,7 +19,7 @@ command -v glib-compile-schemas >/dev/null || {
 mkdir -p "$(dirname "$DEST")"
 rm -rf "$DEST"
 mkdir -p "$DEST/schemas"
-cp "$SRC/extension.js" "$SRC/prefs.js" "$SRC/metadata.json" "$DEST/"
+cp "$SRC"/*.js "$SRC/metadata.json" "$DEST/"
 cp "$SRC/schemas/"*.gschema.xml "$DEST/schemas/"
 glib-compile-schemas "$DEST/schemas/"
 

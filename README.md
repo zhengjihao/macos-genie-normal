@@ -68,6 +68,15 @@ window), `restore`, `snap` (screenshot to `capture-path`), `qs` / `cal`
 (open panel menus), and `dump` (log every window's geometry state to the
 journal). Harmless in normal use.
 
+## Code layout
+
+- `extension.js` — lifecycle and the WindowManager hooks (the only code that
+  touches `Main.wm` internals); resolves settings/geometry per animation.
+- `genie.js` — `GenieManager`: strip construction, the timeline, and the
+  animation record lifecycle (finish idempotence, watchdog, destroy handlers).
+- `geometry.js` — the funnel math; pure functions, no GNOME imports.
+- `testing.js` — the gsettings-driven demo/capture harness.
+
 ## Compatibility notes
 
 - Plays nicely with rounded-window-corners@fxgn: its shadow actor is hidden
