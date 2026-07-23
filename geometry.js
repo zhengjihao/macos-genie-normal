@@ -76,12 +76,13 @@ export function funnelGeometry(win, icon, knobs) {
         ib: ib0,
         funnelDepth: Math.max(1, ib0 - wb0),
         bEnd: ib0 + knobs.absorb * Math.max(0, ib1 - ib0),
-        // Funnel profile. At 0: a gentle S (macOS genie — eases out near
-        // the icon). At 1: exactly τ² (c1=0, c2=1/3), KWin magic lamp's
-        // quadratic convergence — edges hug the window near the top and
-        // sweep inward ever faster toward the mouth, gathering to a point.
-        c1: 0.15 * (1 - knobs.curvature),
-        c2: lerp(0.85, 1 / 3, knobs.curvature),
+        // Funnel profile (cubic Bézier through 0, c1, c2, 1 — the sideways
+        // narrowing factor). Lower c1/c2 keep the funnel WIDE for longer, so
+        // the body stays full and rounds off into a plump "belly" before it
+        // necks into the icon — the fuller, rounder genie the reference shows.
+        // At curvature 1 it converges harder (a tighter gather).
+        c1: 0.04 + 0.10 * (1 - knobs.curvature),
+        c2: lerp(0.55, 0.24, knobs.curvature),
         leadFrac: knobs.leadFrac,
         trailFrac: knobs.trailFrac,
         tailFade: knobs.tailFade,
