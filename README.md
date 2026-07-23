@@ -89,3 +89,17 @@ journal). Harmless in normal use.
 ## License
 
 GPL-2.0-or-later.
+
+## Companion: rounded-window-corners Electron fix
+
+If you also run `rounded-window-corners@fxgn`, Electron/Chromium apps show a
+1–2px border / offset on the right–bottom **after restoring from the app's own
+titlebar minimize button** (not from a dock-icon minimize). Cause: the app
+re-establishes its client-side shadow margin on restore, changing the buffer
+rect without a frame size-change, so the extension's rounded-corner clip goes
+stale. `patch-rounded-corners.mjs` adds a delayed clip-recompute to the
+extension (idempotent; re-run after the extension updates, then log out/in):
+
+```sh
+node patch-rounded-corners.mjs
+```
