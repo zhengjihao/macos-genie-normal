@@ -187,6 +187,20 @@ export default class MacosGenieExtension extends Extension {
     }
 
     _iconRect(window) {
+        // A centered dock can move without updating Mutter's saved icon rect.
+        const docks = Main.uiGroup.get_children().filter(child =>
+            child.name === 'dashtodockContainer' && child.dash?.getAppIcons);
+        const dock = docks.length === 1 ? docks[0] :
+            docks.find(child => child.monitorIndex === window.get_monitor());
+        const liveIcon = dock?.dash.getAppIcons().find(item =>
+            item.getWindows?.().includes(window));
+        if (liveIcon?.mapped && liveIcon.has_allocation()) {
+            const [x, y] = liveIcon.get_transformed_position();
+            const [width, height] = liveIcon.get_transformed_size();
+            if ([x, y, width, height].every(Number.isFinite) && width > 0 && height > 0)
+                return {x, y, width, height};
+        }
+
         const [ok, icon] = window.get_icon_geometry();
         if (ok)
             return icon;
